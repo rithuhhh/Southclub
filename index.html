@@ -1,381 +1,257 @@
-
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOUTHCLUB</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#ff7418;color:white;
+ padding-bottom:90px;
 }
-
-body {
-  background: #f36b13;
-  font-family: Arial, sans-serif;
-  color: white;
-  padding-bottom: 90px;
+header{
+ height:92px;padding:12px 15px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:linear-gradient(110deg,#a94208,#ff981f);
+ border-radius:0 0 25px 25px;
+ position:sticky;top:0;z-index:5;
 }
-
-header {
-  background: linear-gradient(120deg,#a83b08,#ff8b20);
-  padding: 18px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+.logo{font-size:23px;font-weight:900}
+.balance{
+ background:linear-gradient(120deg,#ffcc50,#ff9c19);
+ border:2px solid #ffd778;
+ border-radius:35px;padding:12px;
+ font-weight:bold;font-size:15px;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: 900;
+.profile{font-size:27px}
+.banner{
+ margin:18px 15px 12px;
+ height:190px;border-radius:23px;
+ background:linear-gradient(120deg,#57100c,#a81713,#f28b20);
+ display:flex;flex-direction:column;
+ justify-content:center;padding:22px;
+ overflow:hidden;
 }
-
-.balance {
-  background: #ffb12b;
-  padding: 12px;
-  border-radius: 30px;
-  color: white;
-  font-weight: bold;
+.banner small{font-weight:bold;color:#ffd9a0}
+.banner h1{font-size:27px;margin:12px 0;color:#ffe09a}
+.banner p{font-size:14px;line-height:1.5}
+.dots{text-align:center;letter-spacing:7px;color:#ffe5a7}
+.offer{
+ margin:18px 15px;
+ background:#fff5e9;color:#9c4c19;
+ padding:17px 14px;border-radius:30px;
+ display:flex;justify-content:space-between;
+ align-items:center;font-weight:bold;font-size:14px;
 }
-
-.banner {
-  margin: 18px;
-  padding: 35px 15px;
-  border-radius: 20px;
-  background: linear-gradient(120deg,#65120c,#c52b12,#ff9b24);
-  text-align: center;
-  min-height: 165px;
+.offer button{
+ border:0;background:#d96b19;color:white;
+ padding:10px 15px;border-radius:22px;
+ font-weight:bold;
 }
-
-.banner h2 {
-  font-size: 27px;
-  margin-bottom: 12px;
+.heading{
+ margin:25px 17px 15px;
+ display:flex;align-items:center;
+ justify-content:space-between;font-size:22px;
+ font-weight:bold;
 }
-
-.banner p {
-  font-size: 14px;
+.view{
+ background:linear-gradient(#ffb44b,#c94d0c);
+ border-radius:25px;padding:12px;
+ font-size:13px;
 }
-
-.offer {
-  background: #fff0dc;
-  color: #a94b10;
-  margin: 18px;
-  padding: 17px;
-  border-radius: 30px;
-  font-weight: bold;
+.horizontal{
+ display:flex;gap:12px;
+ overflow-x:auto;padding:5px 15px 15px;
+ scrollbar-width:none;
 }
-
-h2.section {
-  margin: 25px 18px 15px;
-  font-size: 23px;
+.horizontal::-webkit-scrollbar{display:none}
+.game{
+ min-width:145px;height:185px;
+ border-radius:17px;
+ background:linear-gradient(145deg,#ffe3c1,#ffb66a);
+ color:#84370c;
+ text-align:center;padding:15px 8px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
 }
-
-.games {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 13px;
-  padding: 0 17px;
+.game.dark{background:#20222b;color:#fff}
+.game .emoji{font-size:55px;margin-bottom:15px}
+.game h3{font-size:15px}
+.game p{font-size:12px;margin-top:9px}
+.panel{
+ background:#fff4e8;color:#9a4c19;
+ margin:15px;border-radius:18px;padding:15px;
 }
-
-.game {
-  background: linear-gradient(145deg,#ffb45d,#f6d2a4);
-  border-radius: 16px;
-  padding: 18px 10px;
-  text-align: center;
-  color: #87350c;
-  min-height: 150px;
-  cursor: pointer;
-  box-shadow: 0 4px 9px #a8491740;
+.panel h2{font-size:19px;margin-bottom:12px}
+.activity{
+ display:flex;gap:10px;overflow-x:auto;
 }
-
-.game .emoji {
-  font-size: 43px;
-  margin-bottom: 12px;
+.activity div{
+ min-width:125px;border:1px solid #eac8a9;
+ border-radius:12px;padding:12px;
+ font-size:13px;
 }
-
-.game h3 {
-  font-size: 17px;
+.activity b{color:#df791d}
+.lottery{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;padding:0 13px;
 }
-
-.game p {
-  font-size: 12px;
-  margin-top: 8px;
+.lottery .game{
+ min-width:0;height:150px;
 }
-
-.panel {
-  margin: 20px 17px;
-  background: #fff0dc;
-  border-radius: 17px;
-  padding: 18px;
-  color: #9d4814;
+.lottery .emoji{font-size:39px}
+.rank{
+ display:flex;justify-content:space-between;
+ padding:13px;background:#ffe4c7;
+ border-radius:12px;margin-top:9px;
+ font-size:14px;
 }
-
-.panel h2 {
-  margin-bottom: 12px;
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ height:78px;background:#fff7ed;
+ display:flex;justify-content:space-around;
+ align-items:center;z-index:10;
+ box-shadow:0 -3px 12px #0002;
 }
-
-.result {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
+nav button{
+ border:0;background:none;color:#9c571e;
+ font-weight:bold;font-size:12px;
 }
-
-.result span {
-  flex: 1;
-  padding: 13px 3px;
-  border-radius: 10px;
-  background: #ffbd72;
-  text-align: center;
-  font-weight: bold;
+nav span{display:block;font-size:22px;margin-bottom:5px}
+button{cursor:pointer}
+#gameArea{
+ display:none;background:#fff4e8;color:#893b10;
+ margin:15px;padding:20px;border-radius:18px;
+ text-align:center;
 }
-
-button {
-  border: none;
-  padding: 13px 20px;
-  border-radius: 25px;
-  background: #df5c13;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 12px;
-}
-
-#playArea {
-  display: none;
-  margin: 18px;
-  padding: 20px;
-  background: #fff0dc;
-  border-radius: 18px;
-  color: #8b380b;
-  text-align: center;
-}
-
-#playArea button {
-  margin: 7px 3px;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #fff8ed;
-  display: flex;
-  justify-content: space-around;
-  padding: 13px 5px;
-  z-index: 10;
-  box-shadow: 0 -3px 12px #0002;
-}
-
-nav button {
-  background: transparent;
-  color: #b85b20;
-  margin: 0;
-  padding: 7px;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  font-size: 12px;
+#gameArea button{
+ padding:12px 18px;border:0;border-radius:20px;
+ background:#df6815;color:white;margin:8px;
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🔥 SOUTHCLUB</div>
-  <div class="balance">
-    ⭐ <span id="points">1000</span> PTS
-  </div>
+ <div class="logo">🔥 SOUTHCLUB</div>
+ <div class="balance">⭐ 1,000 PTS</div>
+ <div class="profile">👤</div>
 </header>
 
 <section class="banner">
-  <h2>WELCOME TO SOUTHCLUB</h2>
-  <p>Your Entertainment Gaming Zone</p>
-  <p>🎮 Play • Explore • Enjoy</p>
+ <small>WELCOME TO SOUTHCLUB</small>
+ <h1>THE FUN STARTS HERE!</h1>
+ <p>Explore games. Enjoy challenges.<br>Play for fun!</p>
 </section>
+<div class="dots">● ● ● ● ●</div>
 
 <div class="offer">
-  📢 EXCLUSIVE OFFERS – Explore Free Games!
+ <span>📢 EXCLUSIVE OFFERS</span>
+ <button onclick="alert('Free arcade offers')">Details</button>
 </div>
 
-<h2 class="section">🔥 Popular Games</h2>
+<div class="heading">
+ 🔥 Popular Games
+ <span class="view">All Games ›</span>
+</div>
 
-<div class="games">
-
-  <div class="game" onclick="openGame('Colour Play')">
-    <div class="emoji">🔴</div>
-    <h3>Colour Play</h3>
-    <p>Colour arcade challenge</p>
-  </div>
-
-  <div class="game" onclick="openGame('Aviator Arcade')">
-    <div class="emoji">✈️</div>
-    <h3>Aviator Arcade</h3>
-    <p>Flight timing challenge</p>
-  </div>
-
-  <div class="game" onclick="openGame('Chicken Road')">
-    <div class="emoji">🐔</div>
-    <h3>Chicken Road</h3>
-    <p>Crossing arcade challenge</p>
-  </div>
-
-  <div class="game" onclick="openGame('Lucky Wheel')">
-    <div class="emoji">🎡</div>
-    <h3>Lucky Wheel</h3>
-    <p>Free spin demo</p>
-  </div>
-
+<div class="horizontal">
+ <div class="game" onclick="openGame('Colour Play')">
+  <div class="emoji">🔴</div>
+  <h3>Colour Play</h3>
+  <p>Free colour challenge</p>
+ </div>
+ <div class="game dark" onclick="openGame('Flight Arcade')">
+  <div class="emoji">✈️</div>
+  <h3>Flight Arcade</h3>
+  <p>Timing challenge</p>
+ </div>
+ <div class="game" onclick="openGame('Chicken Road')">
+  <div class="emoji">🐔</div>
+  <h3>Chicken Road</h3>
+  <p>Crossing challenge</p>
+ </div>
+ <div class="game" onclick="openGame('Lucky Wheel')">
+  <div class="emoji">🎡</div>
+  <h3>Lucky Wheel</h3>
+  <p>Free arcade spin</p>
+ </div>
 </div>
 
 <section class="panel">
-  <h2>🏆 Your Activity</h2>
-  <p>Welcome to SOUTHCLUB!</p>
-  <p>Enjoy free arcade games.</p>
+ <h2>🏆 COMMUNITY ACTIVITY</h2>
+ <div class="activity">
+  <div>🎮<br><b>Demo Player 1</b><br>Sample activity</div>
+  <div>⭐<br><b>Demo Player 2</b><br>Sample activity</div>
+  <div>🏆<br><b>Demo Player 3</b><br>Sample activity</div>
+ </div>
 </section>
 
-<section id="playArea">
-  <h2 id="gameTitle">Game</h2>
-  <p id="gameDescription">Choose a game</p>
-  <div id="gameControls"></div>
-  <button onclick="closeGame()">Back Home</button>
+<div class="heading">🎰 Arcade Collection</div>
+<div class="lottery">
+ <div class="game" onclick="openGame('Memory Game')">
+  <div class="emoji">🧠</div>
+  <h3>Memory</h3>
+ </div>
+ <div class="game" onclick="openGame('Dice Game')">
+  <div class="emoji">🎲</div>
+  <h3>Dice</h3>
+ </div>
+ <div class="game" onclick="openGame('Puzzle Game')">
+  <div class="emoji">🧩</div>
+  <h3>Puzzle</h3>
+ </div>
+ <div class="game" onclick="openGame('Reaction Game')">
+  <div class="emoji">⚡</div>
+  <h3>Reaction</h3>
+ </div>
+ <div class="game" onclick="openGame('Runner Game')">
+  <div class="emoji">🏃</div>
+  <h3>Runner</h3>
+ </div>
+ <div class="game" onclick="openGame('Wheel Game')">
+  <div class="emoji">🎡</div>
+  <h3>Wheel</h3>
+ </div>
+</div>
+
+<section class="panel">
+ <h2>🏆 Rankings</h2>
+ <div class="rank"><b>🥇 Demo Player 1</b><b>950 pts</b></div>
+ <div class="rank"><b>🥈 Demo Player 2</b><b>820 pts</b></div>
+ <div class="rank"><b>🥉 Demo Player 3</b><b>700 pts</b></div>
+ <p style="font-size:11px;margin-top:10px">Illustrative demo scores only.</p>
 </section>
 
-<footer>
-  © 2026 SOUTHCLUB
-  <p>Free virtual-points arcade</p>
-</footer>
+<section id="gameArea">
+ <h2 id="gameTitle">Game</h2>
+ <p id="gameText">Welcome!</p>
+ <button onclick="closeGame()">Back Home</button>
+</section>
 
 <nav>
-  <button onclick="closeGame()">🏠<br>Home</button>
-  <button onclick="showGames()">🎮<br>Games</button>
-  <button onclick="showProfile()">👤<br>Profile</button>
+ <button onclick="closeGame()"><span>🏠</span>Home</button>
+ <button onclick="document.querySelector('.offer').scrollIntoView()"><span>🎁</span>Promo</button>
+ <button onclick="document.querySelector('.heading').scrollIntoView()"><span>🎮</span>Games</button>
+ <button onclick="document.querySelector('.panel').scrollIntoView()"><span>👤</span>Profile</button>
 </nav>
 
 <script>
-function openGame(name) {
-  document.getElementById("playArea").style.display = "block";
-  document.getElementById("gameTitle").innerText = name;
-
-  let description = document.getElementById("gameDescription");
-  let controls = document.getElementById("gameControls");
-
-  if (name === "Colour Play") {
-    description.innerText = "Choose a colour for a free random result.";
-    controls.innerHTML = `
-      <button onclick="colourResult('Red')">RED</button>
-      <button onclick="colourResult('Green')">GREEN</button>
-      <button onclick="colourResult('Violet')">VIOLET</button>
-      <p id="gameResult"></p>
-    `;
-  }
-
-  else if (name === "Aviator Arcade") {
-    description.innerText = "Try the flight timing challenge!";
-    controls.innerHTML = `
-      <div style="font-size:55px" id="plane">✈️</div>
-      <p id="flightScore">Ready to fly?</p>
-      <button onclick="fly()">START FLIGHT</button>
-    `;
-  }
-
-  else if (name === "Chicken Road") {
-    description.innerText = "Help the chicken cross the road!";
-    controls.innerHTML = `
-      <div style="font-size:50px" id="chicken">🐔</div>
-      <p id="roadScore">Distance: 0</p>
-      <button onclick="crossRoad()">CROSS ROAD</button>
-    `;
-  }
-
-  else {
-    description.innerText = "Free lucky wheel animation demo.";
-    controls.innerHTML = `
-      <div style="font-size:55px">🎡</div>
-      <p id="wheelResult">Ready?</p>
-      <button onclick="spinWheel()">SPIN</button>
-    `;
-  }
-
-  document.getElementById("playArea")
-    .scrollIntoView({behavior:"smooth"});
+function openGame(name){
+ document.getElementById('gameArea').style.display='block';
+ document.getElementById('gameTitle').innerText=name;
+ document.getElementById('gameText').innerText=
+ 'Welcome to '+name+'! Game demo coming soon.';
+ document.getElementById('gameArea').scrollIntoView({behavior:'smooth'});
 }
-
-function colourResult(choice) {
-  let colours = ["Red","Green","Violet"];
-  let result = colours[Math.floor(Math.random()*3)];
-
-  document.getElementById("gameResult").innerText =
-    "Random result: " + result;
-}
-
-let flight = 0;
-
-function fly() {
-  flight = 0;
-  let score = document.getElementById("flightScore");
-  let plane = document.getElementById("plane");
-
-  let timer = setInterval(() => {
-    flight++;
-    plane.style.transform = "translateX(" + flight*5 + "px)";
-    score.innerText = "Flight distance: " + flight;
-
-    if(flight >= 10) {
-      clearInterval(timer);
-      score.innerText = "Flight complete!";
-    }
-  },300);
-}
-
-let distance = 0;
-
-function crossRoad() {
-  distance++;
-  document.getElementById("roadScore").innerText =
-    "Distance: " + distance;
-
-  document.getElementById("chicken").innerText =
-    distance % 2 ? "🐔" : "🐥";
-
-  if(distance >= 10) {
-    document.getElementById("roadScore").innerText =
-      "Challenge complete!";
-    distance = 0;
-  }
-}
-
-function spinWheel() {
-  let choices = ["⭐","🎁","🎉","🏆"];
-  let result = choices[Math.floor(Math.random()*4)];
-  document.getElementById("wheelResult").innerText =
-    "You got: " + result;
-}
-
-function closeGame() {
-  document.getElementById("playArea").style.display = "none";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showGames() {
-  closeGame();
-  document.querySelector(".games")
-    .scrollIntoView({behavior:"smooth"});
-}
-
-function showProfile() {
-  alert("Welcome to SOUTHCLUB!");
+function closeGame(){
+ document.getElementById('gameArea').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
-
 </body>
 </html>
